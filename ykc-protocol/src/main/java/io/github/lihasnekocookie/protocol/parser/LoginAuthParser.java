@@ -1,7 +1,11 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.Carrier;
+import io.github.lihasnekocookie.protocol.enums.NetType;
+import io.github.lihasnekocookie.protocol.enums.StationType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +18,7 @@ public class LoginAuthParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 60) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -26,8 +30,7 @@ public class LoginAuthParser {
         offset += 7;
 
         // 2. 桩类型 BIN 1字节
-        String typeDesc = getStationTypeDesc(body[offset]);
-        items.add(new ParseItem("桩类型", body[offset] + " (" + typeDesc + ")"));
+        items.add(new ParseItem("桩类型", body[offset] + " (" + StationType.describe(body[offset]) + ")"));
         offset++;
 
         // 3. 充电枪数量 BIN 1字节
@@ -44,8 +47,7 @@ public class LoginAuthParser {
         offset += 8;
 
         // 6. 网络链接类型 BIN 1字节
-        String netType = getNetTypeDesc(body[offset]);
-        items.add(new ParseItem("网络链接类型", body[offset] + " (" + netType + ")"));
+        items.add(new ParseItem("网络链接类型", body[offset] + " (" + NetType.describe(body[offset]) + ")"));
         offset++;
 
         // 7. Sim卡 BCD 10字节
@@ -53,8 +55,7 @@ public class LoginAuthParser {
         offset += 10;
 
         // 8. 运营商 BIN 1字节
-        String carrier = getCarrierDesc(body[offset]);
-        items.add(new ParseItem("运营商", body[offset] + " (" + carrier + ")"));
+        items.add(new ParseItem("运营商", body[offset] + " (" + Carrier.describe(body[offset]) + ")"));
         offset++;
 
         // 9. Token BCD 7字节
@@ -90,47 +91,6 @@ public class LoginAuthParser {
         return items;
     }
 
-    private static String getStationTypeDesc(byte b) {
-        switch (b) {
-            case 0:
-                return "直流桩";
-            case 1:
-                return "交流桩";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String getNetTypeDesc(byte b) {
-        switch (b & 0xFF) {
-            case 0:
-                return "SIM卡";
-            case 1:
-                return "LAN";
-            case 2:
-                return "WAN";
-            case 3:
-                return "其他";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String getCarrierDesc(byte b) {
-        switch (b & 0xFF) {
-            case 0:
-                return "移动";
-            case 2:
-                return "电信";
-            case 3:
-                return "联通";
-            case 4:
-                return "其他";
-            default:
-                return "未知";
-        }
-    }
-
     private static String formatBitMask(byte b, String[] labels) {
         int val = b & 0xFF;
         StringBuilder sb = new StringBuilder();
@@ -145,12 +105,6 @@ public class LoginAuthParser {
         return sb.length() > 0 ? sb.toString() : "无";
     }
 
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

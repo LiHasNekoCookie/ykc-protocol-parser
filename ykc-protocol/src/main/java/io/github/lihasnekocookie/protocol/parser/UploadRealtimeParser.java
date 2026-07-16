@@ -1,7 +1,12 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.ChargerState;
+import io.github.lihasnekocookie.protocol.enums.GunResetStatus;
+import io.github.lihasnekocookie.protocol.enums.PlugStatus;
+import io.github.lihasnekocookie.protocol.enums.SmokeStatus;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -15,7 +20,7 @@ public class UploadRealtimeParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 39) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -34,18 +39,15 @@ public class UploadRealtimeParser {
         offset++;
 
         // 4. 状态 BIN 1字节
-        String stateDesc = getStateDesc(body[offset]);
-        items.add(new ParseItem("状态", body[offset] + " (" + stateDesc + ")"));
+        items.add(new ParseItem("状态", body[offset] + " (" + ChargerState.describe(body[offset]) + ")"));
         offset++;
 
         // 5. 枪是否归位 BIN 1字节
-        String resetDesc = getResetDesc(body[offset]);
-        items.add(new ParseItem("枪是否归位", body[offset] + " (" + resetDesc + ")"));
+        items.add(new ParseItem("枪是否归位", body[offset] + " (" + GunResetStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 6. 是否插枪 BIN 1字节
-        String plugDesc = getPlugDesc(body[offset]);
-        items.add(new ParseItem("是否插枪", body[offset] + " (" + plugDesc + ")"));
+        items.add(new ParseItem("是否插枪", body[offset] + " (" + PlugStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 7. 输出电压 BIN 2字节 (精确到小数点后一位)
@@ -107,8 +109,7 @@ public class UploadRealtimeParser {
         offset++;
 
         // 20. 烟感状态 BIN 1字节
-        String smokeDesc = getSmokeDesc(body[offset]);
-        items.add(new ParseItem("烟感状态", body[offset] + " (" + smokeDesc + ")"));
+        items.add(new ParseItem("烟感状态", body[offset] + " (" + SmokeStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 21. 电表示值 BIN 5字节
@@ -116,38 +117,6 @@ public class UploadRealtimeParser {
         offset += 4; //
 
         return items;
-    }
-
-    private static String getStateDesc(byte b) {
-        switch (b & 0xFF) {
-            case 0:
-                return "离线";
-            case 1:
-                return "故障";
-            case 2:
-                return "空闲";
-            case 3:
-                return "充电";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String getResetDesc(byte b) {
-        switch (b & 0xFF) {
-            case 0:
-                return "否";
-            case 1:
-                return "是";
-            case 2:
-                return "未知";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String getPlugDesc(byte b) {
-        return (b & 0xFF) == 1 ? "是" : "否";
     }
 
     private static String formatFaultBits(short bits) {
@@ -167,27 +136,6 @@ public class UploadRealtimeParser {
         return (bits & 0xFFFF) + " (" + desc + ")";
     }
 
-    private static String getSmokeDesc(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "启动";
-            case 2:
-                return "空闲";
-            case 3:
-                return "报警";
-            case 4:
-                return "故障";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

@@ -2,6 +2,7 @@ package io.github.lihasnekocookie.protocol;
 
 import io.github.lihasnekocookie.common.FrameType;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.EncryptFlag;
 import io.github.lihasnekocookie.protocol.parser.*;
 import io.github.lihasnekocookie.protocol.util.Cp56Time2aUtil;
 
@@ -283,7 +284,7 @@ public class ApduFrame {
         sb.append(String.format("数据长度: %d | ", dataLength));
         sb.append(String.format("序列号: %d | ", seqNum));
         sb.append(String.format("发送时间: %s | ", Cp56Time2aUtil.format(sendTime, 0)));
-        sb.append(String.format("加密标志: 0x%02X (%s) | ", encryptFlag & 0xFF, encryptFlag == 0 ? "不加密" : "AES"));
+        sb.append(String.format("加密标志: 0x%02X (%s) | ", encryptFlag & 0xFF, EncryptFlag.describe(encryptFlag)));
         sb.append(String.format("帧类型: 0x%02X (%s)", frameType.getCode() & 0xFF, frameType.getName()));
         return new ParseItem("帧头", sb.toString());
     }

@@ -1,7 +1,10 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.BatteryType;
+import io.github.lihasnekocookie.protocol.enums.FaultCode;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -15,7 +18,7 @@ public class ChargerReadyParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 20) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -33,8 +36,7 @@ public class ChargerReadyParser {
 
         int failReason = BcdUtil.binToInt16(body, offset);
         if (failReason != 0) {
-            String desc = getFailReasonDesc(failReason);
-            items.add(new ParseItem("失败原因", "0x" + Integer.toHexString(failReason) + " (" + desc + ")"));
+            items.add(new ParseItem("失败原因", "0x" + Integer.toHexString(failReason) + " (" + FaultCode.describe(failReason) + ")"));
         } else {
             items.add(new ParseItem("失败原因", "0x0000 (成功)"));
         }
@@ -52,8 +54,7 @@ public class ChargerReadyParser {
                 String.format("%d.%d.%d", body[offset] & 0xFF, body[offset + 1] & 0xFF, body[offset + 2] & 0xFF)));
         offset += 3;
 
-        String batteryType = getBatteryType(body[offset]);
-        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + batteryType + ")"));
+        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + BatteryType.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("额定容量(Ah)", String.valueOf(BcdUtil.binToInt16(body, offset) * 0.1)));
@@ -65,7 +66,7 @@ public class ChargerReadyParser {
         items.add(new ParseItem("电池生产厂商", new String(body, offset, 4).trim()));
         offset += 4;
 
-        items.add(new ParseItem("电池组序号", bytesToHex(body, offset, 4)));
+        items.add(new ParseItem("电池组序号", HexUtil.bytesToHex(body, offset, 4)));
         offset += 4;
 
         int year = 1985 + (body[offset] & 0xFF);
@@ -85,7 +86,7 @@ public class ChargerReadyParser {
         offset += 17;
 
         // BMS软件版本号 (8字节)
-        items.add(new ParseItem("BMS软件版本", bytesToHex(body, offset, 8)));
+        items.add(new ParseItem("BMS软件版本", HexUtil.bytesToHex(body, offset, 8)));
         offset += 8;
 
         items.add(new ParseItem("BMS最高允许充电电压(V)", String.format("%.2f", BcdUtil.binToInt16(body, offset) * 0.01)));
@@ -132,67 +133,6 @@ public class ChargerReadyParser {
         return items;
     }
 
-    private static String getFailReasonDesc(int code) {
-        // 参考附录13.2
-        String[][] faults = {
-                {"0x0001", "BMS通讯异常"}, {"0x0002", "BCP充电参数配置报文超时"},
-                {"0x0003", "BRO充电准备就绪报文超时"}, {"0x0004", "BCS电池充电状态报文超时"},
-                {"0x0005", "BCL电池充电需求报文超时"}, {"0x0006", "BST中止充电报文超时"},
-                {"0x0007", "BSD充电统计数据报文超时"}, {"0x0008", "BSM动力蓄电池状态报文超时"},
-                {"0x0009", "BRO重大故障停止充电"}, {"0x000A", "BHM桩的输出能力不匹配"},
-                {"0x000B", "BRM车辆辨识报文超时"}, {"0x000E", "BMS绝缘故障"},
-                {"0x0010", "BMS元件过温"}, {"0x0014", "动力蓄电池充电过流"},
-                {"0x0015", "动力蓄电池温度过高"}, {"0x0016", "动力蓄电池绝缘故障"},
-                {"0x0017", "动力蓄电池连接器故障"}, {"0x0018", "电池反接"},
-                {"0x0019", "电池欠压"}, {"0x001A", "电池电压异常"},
-        };
-        for (String[] f : faults) {
-            if (Integer.parseInt(f[0], 16) == code) {
-                return f[1];
-            }
-        }
-        return "";
-    }
-
-    private static String getBatteryType(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "铅酸电池";
-            case 2:
-                return "氢电池";
-            case 3:
-                return "磷酸铁锂电池";
-            case 4:
-                return "锰酸锂电池";
-            case 5:
-                return "钴酸锂电池";
-            case 6:
-                return "三元材料电池";
-            case 7:
-                return "聚合物锂离子电池";
-            case 8:
-                return "钛酸锂电池";
-            case 0xFF:
-                return "其他";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
-
-    private static String bytesToHex(byte[] bytes, int offset, int len) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < len && offset + i < bytes.length; i++) {
-            sb.append(String.format("%02X ", bytes[offset + i] & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

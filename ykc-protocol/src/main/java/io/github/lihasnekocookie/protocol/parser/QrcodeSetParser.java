@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.QrcodeType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,15 +16,14 @@ public class QrcodeSetParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 4) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
-        String qrcodeType = getQrcodeTypeDesc(body[8]);
-        items.add(new ParseItem("码制", body[8] + " (" + qrcodeType + ")"));
+        items.add(new ParseItem("码制", body[8] + " (" + QrcodeType.describe(body[8]) + ")"));
 
         int length = body[9] & 0xFF;
         items.add(new ParseItem("二维码长度", String.valueOf(length)));
@@ -34,27 +35,6 @@ public class QrcodeSetParser {
         return items;
     }
 
-    private static String getQrcodeTypeDesc(byte b) {
-        switch (b & 0xFF) {
-            case 0:
-                return "QR码";
-            case 1:
-                return "汉信码";
-            case 2:
-                return "PDF417";
-            case 3:
-                return "Data Matrix";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

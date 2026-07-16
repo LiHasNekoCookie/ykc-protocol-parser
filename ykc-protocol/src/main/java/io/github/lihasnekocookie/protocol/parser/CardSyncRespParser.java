@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.CardSyncFailReason;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class CardSyncRespParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 9) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -25,30 +27,12 @@ public class CardSyncRespParser {
         items.add(new ParseItem("保存结果", desc));
 
         if (saveResult == 0) {
-            String reason = getFailReason(body[8]);
-            items.add(new ParseItem("失败原因", reason));
+            items.add(new ParseItem("失败原因", CardSyncFailReason.describe(body[8])));
         }
 
         return items;
     }
 
-    private static String getFailReason(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "卡号格式错误";
-            case 2:
-                return "储存空间不足";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

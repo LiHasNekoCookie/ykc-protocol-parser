@@ -1,7 +1,10 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.ExecControl;
+import io.github.lihasnekocookie.protocol.enums.StationModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +17,7 @@ public class UpgradeParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 10) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -22,8 +25,7 @@ public class UpgradeParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, offset, 7)));
         offset += 7;
 
-        String model = body[offset] == 1 ? "直流" : (body[offset] == 2 ? "交流" : "未知");
-        items.add(new ParseItem("桩型号", body[offset] + " (" + model + ")"));
+        items.add(new ParseItem("桩型号", body[offset] + " (" + StationModel.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("桩功率", String.valueOf(BcdUtil.binToInt16(body, offset))));
@@ -47,8 +49,7 @@ public class UpgradeParser {
         items.add(new ParseItem("文件名称", new String(body, offset, 32).trim()));
         offset += 32;
 
-        String execCtrl = body[offset] == 1 ? "立即执行" : (body[offset] == 2 ? "空闲执行" : "未知");
-        items.add(new ParseItem("执行控制", execCtrl));
+        items.add(new ParseItem("执行控制", body[offset] + " (" + ExecControl.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("下载超时时间(min)", String.valueOf(body[offset] & 0xFF)));
@@ -59,12 +60,6 @@ public class UpgradeParser {
         return items;
     }
 
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

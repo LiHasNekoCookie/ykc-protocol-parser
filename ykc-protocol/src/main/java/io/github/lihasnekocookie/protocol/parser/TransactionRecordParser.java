@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.TradeType;
 import io.github.lihasnekocookie.protocol.util.Cp56Time2aUtil;
 
 import java.math.BigDecimal;
@@ -16,7 +18,7 @@ public class TransactionRecordParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 50) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -47,7 +49,7 @@ public class TransactionRecordParser {
         offset += 6;
 
         // 7. 电表密文 BIN 34字节
-        items.add(new ParseItem("电表密文", bytesToHex(body, offset, Math.min(34, body.length - offset))));
+        items.add(new ParseItem("电表密文", HexUtil.bytesToHex(body, offset, Math.min(34, body.length - offset))));
         offset += 34;
 
         // 8. 电表协议版本号 BIN 2
@@ -87,8 +89,7 @@ public class TransactionRecordParser {
         offset += 17;
 
         // 16. 交易标识 BIN 1
-        String tradeType = getTradeTypeDesc(body[offset]);
-        items.add(new ParseItem("交易标识", body[offset] + " (" + tradeType + ")"));
+        items.add(new ParseItem("交易标识", body[offset] + " (" + TradeType.describe(body[offset]) + ")"));
         offset++;
 
         // 17. 交易日期时间 CP56Time2a 7字节
@@ -101,7 +102,7 @@ public class TransactionRecordParser {
         offset++;
 
         // 19. 物理卡号 BIN 8
-        items.add(new ParseItem("物理卡号", bytesToHex(body, offset, 8)));
+        items.add(new ParseItem("物理卡号", HexUtil.bytesToHex(body, offset, 8)));
         offset += 8;
 
         // 20. 费率时段数量 BIN 1 (最多48)
@@ -140,21 +141,6 @@ public class TransactionRecordParser {
         return items;
     }
 
-    private static String getTradeTypeDesc(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "app启动";
-            case 2:
-                return "卡启动";
-            case 4:
-                return "离线卡启动";
-            case 5:
-                return "vin码启动";
-            default:
-                return "未知";
-        }
-    }
-
     private static String getStopReason(byte b) {
         int val = b & 0xFF;
         if (val >= 0x40 && val <= 0x45) {
@@ -186,20 +172,6 @@ public class TransactionRecordParser {
         return "未知(0x" + Integer.toHexString(val) + ")";
     }
 
-    private static String bytesToHex(byte[] bytes, int offset, int len) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < len && offset + i < bytes.length; i++) {
-            sb.append(String.format("%02X ", bytes[offset + i] & 0xFF));
-        }
-        return sb.toString().trim();
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

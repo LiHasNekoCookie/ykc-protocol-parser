@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.BatteryType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class ChargeHandshakeParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 24) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -32,8 +34,7 @@ public class ChargeHandshakeParser {
         offset += 3;
 
         // BMS电池类型
-        String batteryType = getBatteryType(body[offset]);
-        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + batteryType + ")"));
+        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + BatteryType.describe(body[offset]) + ")"));
         offset++;
 
         // 额定容量 0.1Ah/位
@@ -49,7 +50,7 @@ public class ChargeHandshakeParser {
         offset += 4;
 
         // 电池组序号 BIN 4
-        items.add(new ParseItem("电池组序号", bytesToHex(body, offset, 4)));
+        items.add(new ParseItem("电池组序号", HexUtil.bytesToHex(body, offset, 4)));
         offset += 4;
 
         // 生产日期
@@ -77,45 +78,6 @@ public class ChargeHandshakeParser {
         return items;
     }
 
-    private static String getBatteryType(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "铅酸电池";
-            case 2:
-                return "氢电池";
-            case 3:
-                return "磷酸铁锂电池";
-            case 4:
-                return "锰酸锂电池";
-            case 5:
-                return "钴酸锂电池";
-            case 6:
-                return "三元材料电池";
-            case 7:
-                return "聚合物锂离子电池";
-            case 8:
-                return "钛酸锂电池";
-            case 0xFF:
-                return "其他";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes, int offset, int len) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < len; i++) {
-            sb.append(String.format("%02X ", bytes[offset + i] & 0xFF));
-        }
-        return sb.toString().trim();
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

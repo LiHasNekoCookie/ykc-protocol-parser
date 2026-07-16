@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.RemoteStartFailReason;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class ParallelRespParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 26) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -31,8 +33,7 @@ public class ParallelRespParser {
         offset++;
 
         if (body[offset] != 0) {
-            String reason = getFailReason(body[offset]);
-            items.add(new ParseItem("失败原因", reason));
+            items.add(new ParseItem("失败原因", RemoteStartFailReason.describe(body[offset])));
         }
         offset++;
 
@@ -45,29 +46,6 @@ public class ParallelRespParser {
         return items;
     }
 
-    private static String getFailReason(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "设备编号不匹配";
-            case 2:
-                return "枪已在充电";
-            case 3:
-                return "设备故障";
-            case 4:
-                return "设备离线";
-            case 5:
-                return "未插枪";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

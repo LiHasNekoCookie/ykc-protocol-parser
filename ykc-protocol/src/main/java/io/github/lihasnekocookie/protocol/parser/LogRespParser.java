@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.LogReason;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class LogRespParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 10) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -24,19 +26,12 @@ public class LogRespParser {
         items.add(new ParseItem("召唤结果", result));
 
         if (body[7] == 0) {
-            String reason = body[8] == 0 ? "无" : (body[8] == 1 ? "无数据" : "数据过大上传失败");
-            items.add(new ParseItem("失败原因", reason));
+            items.add(new ParseItem("失败原因", LogReason.describe(body[8])));
         }
 
         return items;
     }
 
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

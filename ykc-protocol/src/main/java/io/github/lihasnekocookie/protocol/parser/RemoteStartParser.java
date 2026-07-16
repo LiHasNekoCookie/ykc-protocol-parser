@@ -1,6 +1,7 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public class RemoteStartParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 36) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -42,7 +43,7 @@ public class RemoteStartParser {
         offset += 8;
 
         // 5. 物理卡号 BIN 8字节
-        String physicalCard = bytesToHex(body, offset, 8);
+        String physicalCard = HexUtil.bytesToHex(body, offset, 8);
         items.add(new ParseItem("物理卡号", physicalCard));
         offset += 8;
 
@@ -54,13 +55,13 @@ public class RemoteStartParser {
         // 7. 本次充电当前允许的最大功率 BIN 2字节 (单位: kW)
         int maxPower = BcdUtil.binToInt16(body, offset);
         String powerStr = maxPower == 0 ? "不限制" : maxPower + " kW";
-        items.add(new ParseItem("最大功率(kW)", bytesToHex(body, offset, 2) + " (" + powerStr + ")"));
+        items.add(new ParseItem("最大功率(kW)", HexUtil.bytesToHex(body, offset, 2) + " (" + powerStr + ")"));
         offset += 2;
 
         // 8. SOC限制 BIN 1字节
         int socRaw = body[offset] & 0xFF;
         String socStr = socRaw == 0 ? "不限制" : socRaw + "%";
-        items.add(new ParseItem("SOC限制", bytesToHex(body, offset, 1) + " (" + socStr + ")"));
+        items.add(new ParseItem("SOC限制", HexUtil.bytesToHex(body, offset, 1) + " (" + socStr + ")"));
         offset++;
 
         // 9. 充电电量限制 BIN 4字节 (精确到小数点后四位)
@@ -71,20 +72,6 @@ public class RemoteStartParser {
         return items;
     }
 
-    private static String bytesToHex(byte[] bytes, int offset, int len) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < len; i++) {
-            sb.append(String.format("%02X ", bytes[offset + i] & 0xFF));
-        }
-        return sb.toString().trim();
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

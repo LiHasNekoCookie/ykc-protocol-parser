@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.AuthFailReason;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class ConfirmStartParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 37) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -66,48 +68,12 @@ public class ConfirmStartParser {
 
         // 10. 失败原因
         if (authResult == 0) {
-            String failReason = getFailReason(body[offset]);
-            items.add(new ParseItem("失败原因", failReason));
+            items.add(new ParseItem("失败原因", AuthFailReason.describe(body[offset])));
         }
 
         return items;
     }
 
-    private static String getFailReason(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "账户不存在";
-            case 2:
-                return "账户冻结";
-            case 3:
-                return "账户余额不足";
-            case 4:
-                return "该卡存在未结账记录";
-            case 5:
-                return "桩停用";
-            case 6:
-                return "该账户不能在此桩上充电";
-            case 7:
-                return "密码错误";
-            case 8:
-                return "电站电容不足";
-            case 9:
-                return "系统中vin码不存在";
-            case 10:
-                return "该桩存在未结账记录";
-            case 11:
-                return "该桩不支持刷卡";
-            default:
-                return "未知原因(0x" + Integer.toHexString(b & 0xFF) + ")";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+

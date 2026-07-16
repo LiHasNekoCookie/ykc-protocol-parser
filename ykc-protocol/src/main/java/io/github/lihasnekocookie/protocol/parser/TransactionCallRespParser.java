@@ -1,7 +1,9 @@
 package io.github.lihasnekocookie.protocol.parser;
 
 import io.github.lihasnekocookie.common.BcdUtil;
+import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.TransactionCallFailReason;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,7 @@ public class TransactionCallRespParser {
     public static List<ParseItem> parse(byte[] body) {
         List<ParseItem> items = new ArrayList<>();
         if (body.length < 25) {
-            items.add(new ParseItem("消息体(原始)", bytesToHex(body)));
+            items.add(new ParseItem("消息体(原始)", HexUtil.bytesToHex(body)));
             return items;
         }
 
@@ -26,30 +28,12 @@ public class TransactionCallRespParser {
         items.add(new ParseItem("召唤结果", callResult));
 
         if (body[24] != 0 && body.length > 25) {
-            String reason = getFailReason(body[25]);
-            items.add(new ParseItem("失败原因", reason));
+            items.add(new ParseItem("失败原因", TransactionCallFailReason.describe(body[25])));
         }
 
         return items;
     }
 
-    private static String getFailReason(byte b) {
-        switch (b & 0xFF) {
-            case 1:
-                return "交易记录不存在";
-            case 2:
-                return "召唤交易正在充电中";
-            default:
-                return "未知";
-        }
-    }
-
-    private static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) {
-            sb.append(String.format("0x%02X ", b & 0xFF));
-        }
-        return sb.toString().trim();
-    }
 
 }
+
