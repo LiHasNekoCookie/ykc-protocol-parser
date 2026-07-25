@@ -3,6 +3,7 @@ package io.github.lihasnekocookie.protocol.parser;
 import io.github.lihasnekocookie.common.BcdUtil;
 import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.ChargeStopReason;
 import io.github.lihasnekocookie.protocol.enums.TradeType;
 import io.github.lihasnekocookie.protocol.util.Cp56Time2aUtil;
 
@@ -97,8 +98,9 @@ public class TransactionRecordParser {
         offset += 7;
 
         // 18. 停止原因 BIN 1
-        String stopReason = getStopReason(body[offset]);
-        items.add(new ParseItem("停止原因", "0x" + Integer.toHexString(body[offset] & 0xFF) + " (" + stopReason + ")"));
+        int stopReasonCode = body[offset] & 0xFF;
+        String stopReason = ChargeStopReason.describe(stopReasonCode);
+        items.add(new ParseItem("停止原因", "0x" + Integer.toHexString(stopReasonCode) + " (" + stopReason + ")"));
         offset++;
 
         // 19. 物理卡号 BIN 8
@@ -140,38 +142,6 @@ public class TransactionRecordParser {
 
         return items;
     }
-
-    private static String getStopReason(byte b) {
-        int val = b & 0xFF;
-        if (val >= 0x40 && val <= 0x45) {
-            String[] reasons = {"APP远程停止", "SOC达到100%", "充电电量满足设定条件", "充电金额满足设定条件", "充电时间满足设定条件",
-                    "手动停止"};
-            return reasons[val - 0x40] != null ? reasons[val - 0x40] : "充电完成";
-        }
-        if (val >= 0x4A && val <= 0x64) {
-            String[] reasons = {"充电桩控制系统故障", "控制导引断开", "断路器跳位", "电表通信中断", "余额不足", "充电模块故障", "急停开入",
-                    "防雷器异常", "BMS未就绪", "温度异常", "电池反接", "电子锁异常", "合闸失败", "绝缘异常", "预留", "BHM超时", "BRM超时",
-                    "BCP超时", "BRO_AA超时", "BCS超时", "BCL超时", "BSM超时", "GB2015电池在BHM阶段有电压不允许充电",
-                    "BRO_AA时电池电压差距大于5%", "预充电BRO_00变成BRO_00", "主机配置报文超时", "充电机未准备就绪"};
-            int idx = val - 0x4A;
-            return idx < reasons.length ? reasons[idx] : "充电启动失败";
-        }
-        if (val >= 0x6A && val <= 0x8B) {
-            String[] reasons = {"系统闭锁", "导引断开", "断路器跳位", "电表通信中断", "余额不足", "交流保护动作", "直流保护动作",
-                    "充电模块故障", "急停开入", "防雷器异常", "温度异常", "输出异常", "充电无流", "电子锁异常", "预留", "总充电电压异常",
-                    "总充电电流异常", "单体充电电压异常", "电池组过温", "最高单体充电电压异常", "最高电池组过温", "BMV单体充电电压异常",
-                    "BMT电池组过温", "电池状态异常停止", "车辆发报文禁止充电", "充电桩断电", "接收电池充电总状态报文超时",
-                    "接收电池充电要求报文超时", "接收电池状态信息报文超时", "接收BMS中止充电报文超时", "接收BMS充电统计报文超时",
-                    "接收对侧CCS报文超时", "可充电量余额不足", "达到设定SOC"};
-            int idx = val - 0x6A;
-            return idx < reasons.length ? "充电异常中止: " + reasons[idx] : "充电异常中止";
-        }
-        if (val == 0x90) {
-            return "未知原因停止";
-        }
-        return "未知(0x" + Integer.toHexString(val) + ")";
-    }
-
 
 }
 

@@ -3,10 +3,7 @@ package io.github.lihasnekocookie.protocol.parser;
 import io.github.lihasnekocookie.common.BcdUtil;
 import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
-import io.github.lihasnekocookie.protocol.enums.ChargerState;
-import io.github.lihasnekocookie.protocol.enums.GunResetStatus;
-import io.github.lihasnekocookie.protocol.enums.PlugStatus;
-import io.github.lihasnekocookie.protocol.enums.SmokeStatus;
+import io.github.lihasnekocookie.protocol.enums.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -99,8 +96,8 @@ public class UploadRealtimeParser {
         offset += 4;
 
         // 18. 硬件故障 BIN 2字节
-        short faultBits = (short) BcdUtil.binToInt16(body, offset);
-        items.add(new ParseItem("硬件故障", formatFaultBits(faultBits)));
+        int faultBits = BcdUtil.binToInt16(body, offset);
+        items.add(new ParseItem("硬件故障", HardwareFault.describe(faultBits)));
         offset += 2;
 
         // 19. 桩体温度 BIN 1字节
@@ -118,24 +115,6 @@ public class UploadRealtimeParser {
 
         return items;
     }
-
-    private static String formatFaultBits(short bits) {
-        String[] faults = {"急停按钮动作", "无可用整流模块", "出风口温度过高", "交流防雷故障", "交直流模块DC20通信中断",
-                "绝缘检测模块FC08通信中断", "电度表通信中断", "读卡器通信中断", "RC10通信中断", "风扇调速板故障", "直流熔断器故障",
-                "高压接触器故障", "门打开"};
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < faults.length && i < 16; i++) {
-            if ((bits & (1 << i)) != 0) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append(faults[i]);
-            }
-        }
-        String desc = sb.length() > 0 ? sb.toString() : "无故障";
-        return (bits & 0xFFFF) + " (" + desc + ")";
-    }
-
 
 }
 
