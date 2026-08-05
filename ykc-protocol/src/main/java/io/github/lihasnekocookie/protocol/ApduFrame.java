@@ -90,9 +90,9 @@ public class ApduFrame {
         // 数据长度按实际解析结果回填
         this.dataLength = bodyLen + 11;
 
-        // CRC校验 (最后2字节, 低字节在前)
+        // CRC校验
         int crcStart = frame.length - 2;
-        this.crc = (short) ((frame[crcStart + 1] & 0xFF) << 8 | (frame[crcStart] & 0xFF));
+        this.crc = (short) (((frame[crcStart + 1] & 0xFF) << 8) | (frame[crcStart] & 0xFF));
 
         // 若报文自带 dataLength 与实际不符给出提示
         if (declaredLen != this.dataLength) {
