@@ -35,6 +35,5 @@ public class QrcodeSetParser {
         return items;
     }
 
-
 }
 

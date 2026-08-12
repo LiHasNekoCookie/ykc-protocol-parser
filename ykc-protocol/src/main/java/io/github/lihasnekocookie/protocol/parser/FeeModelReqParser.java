@@ -23,6 +23,5 @@ public class FeeModelReqParser {
         return items;
     }
 
-
 }
 

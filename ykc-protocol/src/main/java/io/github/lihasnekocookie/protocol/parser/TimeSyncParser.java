@@ -26,6 +26,5 @@ public class TimeSyncParser {
         return items;
     }
 
-
 }
 

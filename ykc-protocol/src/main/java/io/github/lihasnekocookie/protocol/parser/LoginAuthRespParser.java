@@ -30,6 +30,5 @@ public class LoginAuthRespParser {
         return items;
     }
 
-
 }
 

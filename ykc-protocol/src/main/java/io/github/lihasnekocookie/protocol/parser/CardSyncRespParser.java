@@ -33,6 +33,5 @@ public class CardSyncRespParser {
         return items;
     }
 
-
 }
 

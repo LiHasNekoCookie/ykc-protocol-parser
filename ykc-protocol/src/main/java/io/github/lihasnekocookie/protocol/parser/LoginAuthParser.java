@@ -67,13 +67,11 @@ public class LoginAuthParser {
         offset += 11;
 
         // 11. 支持网络制式 BIN 1字节
-        items.add(new ParseItem("支持网络制式", formatBitMask(body[offset],
-                new String[]{"2G", "3G", "4G", "5G"})));
+        items.add(new ParseItem("支持网络制式", formatBitMask(body[offset], new String[]{"2G", "3G", "4G", "5G"})));
         offset++;
 
         // 12. 当前网络制式 BIN 1字节
-        items.add(new ParseItem("当前网络制式", formatBitMask(body[offset],
-                new String[]{"2G", "3G", "4G", "5G"})));
+        items.add(new ParseItem("当前网络制式", formatBitMask(body[offset], new String[]{"2G", "3G", "4G", "5G"})));
         offset++;
 
         // 13. 经度 BIN 4字节
@@ -104,7 +102,6 @@ public class LoginAuthParser {
         }
         return sb.length() > 0 ? sb.toString() : "无";
     }
-
 
 }
 

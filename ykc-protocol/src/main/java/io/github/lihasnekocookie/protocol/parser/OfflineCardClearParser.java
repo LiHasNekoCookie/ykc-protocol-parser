@@ -33,6 +33,5 @@ public class OfflineCardClearParser {
         return items;
     }
 
-
 }
 

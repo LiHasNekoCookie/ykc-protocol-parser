@@ -29,8 +29,7 @@ public class ChargeHandshakeParser {
         offset++;
 
         // BMS通信协议版本号 BIN 3
-        items.add(new ParseItem("BMS通信协议版本",
-                String.format("%d.%d", (body[offset + 1] & 0xFF) >> 4, body[offset] & 0xFF)));
+        items.add(new ParseItem("BMS通信协议版本", String.format("%d.%d", (body[offset + 1] & 0xFF) >> 4, body[offset] & 0xFF)));
         offset += 3;
 
         // BMS电池类型
@@ -77,7 +76,6 @@ public class ChargeHandshakeParser {
 
         return items;
     }
-
 
 }
 

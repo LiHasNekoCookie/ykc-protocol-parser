@@ -35,8 +35,5 @@ public class FaultReportParser {
         return items;
     }
 
-
-
-
 }
 

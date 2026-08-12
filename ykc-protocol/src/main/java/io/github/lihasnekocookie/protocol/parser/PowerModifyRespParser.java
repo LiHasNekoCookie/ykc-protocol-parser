@@ -28,6 +28,5 @@ public class PowerModifyRespParser {
         return items;
     }
 
-
 }
 

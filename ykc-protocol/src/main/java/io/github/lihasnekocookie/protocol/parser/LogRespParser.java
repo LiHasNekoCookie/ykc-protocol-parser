@@ -32,6 +32,5 @@ public class LogRespParser {
         return items;
     }
 
-
 }
 

@@ -118,16 +118,38 @@ public class ApduFrame {
                 return LoginAuthRespParser.parse(body);
             case HEARTBEAT:
                 return HeartbeatParser.parse(body);
+            case HEARTBEAT_RESP:
+                return HeartbeatRespParser.parse(body);
+            case FEE_MODEL_VERIFY_REQ:
+                return FeeModelVerifyReqParser.parse(body);
+            case FEE_MODEL_VERIFY_RESP:
+                return FeeModelVerifyRespParser.parse(body);
             case FEE_MODEL_REQ:
                 return FeeModelReqParser.parse(body);
+            case FEE_MODEL_RESP:
+                return FeeModelRespParser.parse(body);
             case UPLOAD_REALTIME:
                 return UploadRealtimeParser.parse(body);
+            case READ_REALTIME:
+                return ReadRealtimeParser.parse(body);
             case CHARGE_HANDSHAKE:
                 return ChargeHandshakeParser.parse(body);
+            case PARAM_CONFIG:
+                return ParamConfigParser.parse(body);
             case CHARGE_END:
                 return ChargeEndParser.parse(body);
             case ERROR_FRAME:
                 return ErrorFrameParser.parse(body);
+            case BMS_ABORT:
+                return BmsAbortParser.parse(body);
+            case CHARGER_ABORT:
+                return ChargerAbortParser.parse(body);
+            case BMS_CHARGER_OUTPUT:
+                return BmsChargerOutputParser.parse(body);
+            case BMS_INFO:
+                return BmsInfoParser.parse(body);
+            case APPLY_START_CHARGE:
+                return ApplyStartChargeParser.parse(body);
             case REMOTE_START:
                 return RemoteStartParser.parse(body);
             case CONFIRM_START_CHARGE:

@@ -37,8 +37,7 @@ public class FeeModelSetParser {
             }
             BigDecimal elecFee = BcdUtil.binToDecimal5(body, offset);
             BigDecimal svcFee = BcdUtil.binToDecimal5(body, offset + 4);
-            items.add(new ParseItem("费率[" + (i + 1) + "]",
-                    "电费=" + elecFee + "元/kWh, 服务费=" + svcFee + "元/kWh"));
+            items.add(new ParseItem("费率[" + (i + 1) + "]", "电费=" + elecFee + "元/kWh, 服务费=" + svcFee + "元/kWh"));
             offset += 8;
         }
 
@@ -52,15 +51,13 @@ public class FeeModelSetParser {
             items.add(new ParseItem("--- 时段费率号 ---", ""));
             int periodCount = Math.min(remaining, 48);
             for (int i = 0; i < periodCount; i++) {
-                String timeLabel = String.format("[%02d:%02d~%02d:%02d]",
-                        i * 2, 0, (i * 2 + 1) % 24, 0);
+                String timeLabel = String.format("[%02d:%02d~%02d:%02d]", i * 2, 0, (i * 2 + 1) % 24, 0);
                 items.add(new ParseItem(timeLabel, "费率#" + (body[offset + i] & 0xFF)));
             }
         }
 
         return items;
     }
-
 
 }
 

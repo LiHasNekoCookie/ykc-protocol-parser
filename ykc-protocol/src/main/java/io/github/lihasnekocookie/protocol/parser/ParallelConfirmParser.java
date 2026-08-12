@@ -48,6 +48,5 @@ public class ParallelConfirmParser {
         return items;
     }
 
-
 }
 

@@ -37,6 +37,5 @@ public class CardQueryRespParser {
         return items;
     }
 
-
 }
 

@@ -27,6 +27,5 @@ public class RebootRespParser {
         return items;
     }
 
-
 }
 

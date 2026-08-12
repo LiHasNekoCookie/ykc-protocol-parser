@@ -28,6 +28,5 @@ public class QrcodeRespParser {
         return items;
     }
 
-
 }
 

@@ -28,6 +28,5 @@ public class TransactionConfirmParser {
         return items;
     }
 
-
 }
 

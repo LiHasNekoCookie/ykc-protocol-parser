@@ -42,8 +42,9 @@ public class ChargerReadyParser {
         }
         offset += 2;
 
-        items.add(new ParseItem("当前电表总值(kWh)", new BigDecimal(BcdUtil.binToInt32(body, offset))
-                .divide(BigDecimal.valueOf(10000), 4, java.math.RoundingMode.HALF_UP).toString()));
+        items.add(new ParseItem("当前电表总值(kWh)",
+                new BigDecimal(BcdUtil.binToInt32(body, offset)).divide(BigDecimal.valueOf(10000), 4, java.math.RoundingMode.HALF_UP)
+                        .toString()));
         offset += 4;
 
         items.add(new ParseItem("最大允许充电总电压(V)", String.format("%.1f", BcdUtil.binToInt16(body, offset) * 0.1)));
@@ -132,7 +133,6 @@ public class ChargerReadyParser {
 
         return items;
     }
-
 
 }
 

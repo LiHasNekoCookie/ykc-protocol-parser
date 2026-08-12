@@ -26,6 +26,5 @@ public class TransactionCallParser {
         return items;
     }
 
-
 }
 

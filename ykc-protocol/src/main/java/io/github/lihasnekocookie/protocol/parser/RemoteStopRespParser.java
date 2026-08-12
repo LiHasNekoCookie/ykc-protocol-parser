@@ -37,6 +37,5 @@ public class RemoteStopRespParser {
         return items;
     }
 
-
 }
 

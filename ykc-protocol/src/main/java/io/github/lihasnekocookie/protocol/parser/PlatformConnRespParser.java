@@ -27,6 +27,5 @@ public class PlatformConnRespParser {
         return items;
     }
 
-
 }
 

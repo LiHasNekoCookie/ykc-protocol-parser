@@ -29,6 +29,5 @@ public class HeartbeatParser {
         return items;
     }
 
-
 }
 

@@ -42,11 +42,7 @@ public class ParallelApplyParser {
 
         // VIN码(17字节ASCII)
         String vin = new String(body, offset, 17).trim();
-        if (!vin.isEmpty()) {
-            String reversedVin = new StringBuilder(vin).reverse().toString();
-            items.add(new ParseItem("VIN码(反序)", vin));
-            items.add(new ParseItem("VIN码(正序)", reversedVin));
-        }
+        items.add(new ParseItem("VIN码", new StringBuilder(vin).reverse().toString()));
         offset += 17;
 
         String masterSlave = body[offset] == 0 ? "主枪" : "辅枪";
@@ -57,7 +53,6 @@ public class ParallelApplyParser {
 
         return items;
     }
-
 
 }
 

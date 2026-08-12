@@ -43,6 +43,5 @@ public class CardClearRespParser {
         return items;
     }
 
-
 }
 

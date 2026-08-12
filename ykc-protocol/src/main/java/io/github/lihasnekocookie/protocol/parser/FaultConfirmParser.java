@@ -29,6 +29,5 @@ public class FaultConfirmParser {
         return items;
     }
 
-
 }
 

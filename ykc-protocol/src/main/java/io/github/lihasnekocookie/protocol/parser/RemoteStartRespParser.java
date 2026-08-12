@@ -39,6 +39,5 @@ public class RemoteStartRespParser {
         return items;
     }
 
-
 }
 

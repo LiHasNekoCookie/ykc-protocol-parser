@@ -23,16 +23,13 @@ public class VinReportParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
-        String rawVin = new String(body, 8, 17).trim();
-        String reversedVin = new StringBuilder(rawVin).reverse().toString();
-        items.add(new ParseItem("VIN码(反序上送)", rawVin));
-        items.add(new ParseItem("VIN码(正序)", reversedVin));
+        String vin = new String(body, 8, 17).trim();
+        items.add(new ParseItem("VIN码", new StringBuilder(vin).reverse().toString()));
 
         items.add(new ParseItem("当前时间", Cp56Time2aUtil.format(body, 25)));
 
         return items;
     }
-
 
 }
 

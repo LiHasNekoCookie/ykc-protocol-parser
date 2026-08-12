@@ -61,6 +61,5 @@ public class ChargeEndParser {
         return items;
     }
 
-
 }
 

@@ -29,6 +29,5 @@ public class MaxPowerSetParser {
         return items;
     }
 
-
 }
 

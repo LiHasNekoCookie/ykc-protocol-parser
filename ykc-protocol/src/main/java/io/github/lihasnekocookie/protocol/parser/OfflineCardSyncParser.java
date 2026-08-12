@@ -35,6 +35,5 @@ public class OfflineCardSyncParser {
         return items;
     }
 
-
 }
 
