@@ -35,11 +35,11 @@ public class ParallelConfirmParser {
 
         byte authResult = body[offset];
         String authDesc = authResult == 0 ? "失败" : "成功";
-        items.add(new ParseItem("鉴权结果", authDesc));
+        items.add(new ParseItem("鉴权结果", HexUtil.bytesToHex(body, offset, 1) + " (" + authDesc + ")"));
         offset++;
 
         if (authResult == 0) {
-            items.add(new ParseItem("失败原因", AuthFailReason.describe(body[offset])));
+            items.add(new ParseItem("失败原因", HexUtil.bytesToHex(body, offset, 1) + " (" + AuthFailReason.describe(body[offset]) + ")"));
             offset++;
         }
 

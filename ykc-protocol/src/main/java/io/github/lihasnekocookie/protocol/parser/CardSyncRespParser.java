@@ -24,10 +24,10 @@ public class CardSyncRespParser {
 
         byte saveResult = body[7];
         String desc = saveResult == 0 ? "失败" : "成功";
-        items.add(new ParseItem("保存结果", desc));
+        items.add(new ParseItem("保存结果", HexUtil.bytesToHex(body, 7, 1) + " (" + desc + ")"));
 
         if (saveResult == 0) {
-            items.add(new ParseItem("失败原因", CardSyncFailReason.describe(body[8])));
+            items.add(new ParseItem("失败原因", HexUtil.bytesToHex(body, 8, 1) + " (" + CardSyncFailReason.describe(body[8]) + ")"));
         }
 
         return items;

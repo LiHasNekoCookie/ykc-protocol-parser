@@ -24,7 +24,7 @@ public class FaultResetConfirmParser {
 
         byte result = body[8];
         String desc = result == 0 ? "上传成功" : "非法故障";
-        items.add(new ParseItem("确认接收标记", desc));
+        items.add(new ParseItem("确认接收标记", HexUtil.bytesToHex(body, 8, 1) + " (" + desc + ")"));
 
         return items;
     }

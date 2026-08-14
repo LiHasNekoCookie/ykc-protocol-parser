@@ -33,7 +33,7 @@ public class ChargeHandshakeParser {
         offset += 3;
 
         // BMS电池类型
-        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + BatteryType.describe(body[offset]) + ")"));
+        items.add(new ParseItem("BMS电池类型", HexUtil.bytesToHex(body, offset, 1) + " (" + BatteryType.describe(body[offset]) + ")"));
         offset++;
 
         // 额定容量 0.1Ah/位
@@ -65,7 +65,7 @@ public class ChargeHandshakeParser {
 
         // 产权标识
         String ownership = body[offset] == 0 ? "租赁" : "车自有";
-        items.add(new ParseItem("产权标识", ownership));
+        items.add(new ParseItem("产权标识", HexUtil.bytesToHex(body, offset, 1) + " (" + ownership + ")"));
         offset++;
 
         // 预留位

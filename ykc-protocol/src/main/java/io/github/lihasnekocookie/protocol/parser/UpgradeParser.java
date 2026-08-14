@@ -25,7 +25,7 @@ public class UpgradeParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, offset, 7)));
         offset += 7;
 
-        items.add(new ParseItem("桩型号", body[offset] + " (" + StationModel.describe(body[offset]) + ")"));
+        items.add(new ParseItem("桩型号", HexUtil.bytesToHex(body, offset, 1) + " (" + StationModel.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("桩功率", String.valueOf(BcdUtil.binToInt16(body, offset))));
@@ -49,7 +49,7 @@ public class UpgradeParser {
         items.add(new ParseItem("文件名称", new String(body, offset, 32).trim()));
         offset += 32;
 
-        items.add(new ParseItem("执行控制", body[offset] + " (" + ExecControl.describe(body[offset]) + ")"));
+        items.add(new ParseItem("执行控制", HexUtil.bytesToHex(body, offset, 1) + " (" + ExecControl.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("下载超时时间(min)", String.valueOf(body[offset] & 0xFF)));

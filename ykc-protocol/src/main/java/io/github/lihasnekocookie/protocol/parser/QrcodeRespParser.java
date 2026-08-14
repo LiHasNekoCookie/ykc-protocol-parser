@@ -23,7 +23,7 @@ public class QrcodeRespParser {
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
         String result = body[8] == 0 ? "失败" : "成功";
-        items.add(new ParseItem("设置结果", result));
+        items.add(new ParseItem("设置结果", HexUtil.bytesToHex(body, 8, 1) + " (" + result + ")"));
 
         return items;
     }

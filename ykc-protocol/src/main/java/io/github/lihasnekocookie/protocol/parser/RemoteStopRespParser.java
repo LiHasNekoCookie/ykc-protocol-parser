@@ -31,7 +31,8 @@ public class RemoteStopRespParser {
         offset++;
 
         if (body[offset] != 0) {
-            items.add(new ParseItem("失败原因", RemoteStopFailReason.describe(body[offset])));
+            items.add(new ParseItem("失败原因",
+                    HexUtil.bytesToHex(body, offset, 1) + " (" + RemoteStopFailReason.describe(body[offset]) + ")"));
         }
 
         return items;

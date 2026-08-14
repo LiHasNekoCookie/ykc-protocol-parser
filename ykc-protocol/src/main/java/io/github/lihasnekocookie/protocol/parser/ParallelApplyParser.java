@@ -26,11 +26,11 @@ public class ParallelApplyParser {
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, offset, 1)));
         offset++;
 
-        items.add(new ParseItem("启动方式", body[offset] + " (" + StartMethod.describe(body[offset]) + ")"));
+        items.add(new ParseItem("启动方式", HexUtil.bytesToHex(body, offset, 1) + " (" + StartMethod.describe(body[offset]) + ")"));
         offset++;
 
         String pwdNeed = body[offset] == 0 ? "不需要" : "需要";
-        items.add(new ParseItem("是否需要密码", pwdNeed));
+        items.add(new ParseItem("是否需要密码", HexUtil.bytesToHex(body, offset, 1) + " (" + pwdNeed + ")"));
         offset++;
 
         items.add(new ParseItem("账号/物理卡号", HexUtil.bytesToHex(body, offset, 8)));
@@ -46,7 +46,7 @@ public class ParallelApplyParser {
         offset += 17;
 
         String masterSlave = body[offset] == 0 ? "主枪" : "辅枪";
-        items.add(new ParseItem("主辅枪标记", masterSlave));
+        items.add(new ParseItem("主辅枪标记", HexUtil.bytesToHex(body, offset, 1) + " (" + masterSlave + ")"));
         offset++;
 
         items.add(new ParseItem("并充序号", BcdUtil.bcdToString(body, offset, 6)));

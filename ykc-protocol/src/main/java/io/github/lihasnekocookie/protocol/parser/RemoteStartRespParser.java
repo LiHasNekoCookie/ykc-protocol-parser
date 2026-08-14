@@ -33,7 +33,8 @@ public class RemoteStartRespParser {
         offset++;
 
         if (body[offset] != 0) {
-            items.add(new ParseItem("失败原因", RemoteStartFailReason.describe(body[offset])));
+            items.add(new ParseItem("失败原因",
+                    HexUtil.bytesToHex(body, offset, 1) + " (" + RemoteStartFailReason.describe(body[offset]) + ")"));
         }
 
         return items;

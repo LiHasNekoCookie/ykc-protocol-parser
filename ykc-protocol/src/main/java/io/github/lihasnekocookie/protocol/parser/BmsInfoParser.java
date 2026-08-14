@@ -53,22 +53,24 @@ public class BmsInfoParser {
 
         // 6 个 2 位状态标志（每字节含多个 2 位字段）
         items.add(new ParseItem("单体电压过高/过低",
-                twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03) + "/" + twoBitDesc(
-                        (body[offset] >> 4) & 0x03)));
+                HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03)
+                        + "/" + twoBitDesc((body[offset] >> 4) & 0x03) + ")"));
         offset++;
         items.add(new ParseItem("SOC过高/过低",
-                twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03) + "/" + twoBitDesc(
-                        (body[offset] >> 4) & 0x03)));
+                HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03)
+                        + "/" + twoBitDesc((body[offset] >> 4) & 0x03) + ")"));
         offset++;
-        items.add(new ParseItem("充电过电流", twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03)));
+        items.add(new ParseItem("充电过电流",
+                HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03)
+                        + ")"));
         offset++;
-        items.add(new ParseItem("温度过高", twoBitDesc(body[offset] & 0x03)));
+        items.add(new ParseItem("温度过高", HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + ")"));
         offset++;
-        items.add(new ParseItem("绝缘状态", twoBitDesc(body[offset] & 0x03)));
+        items.add(new ParseItem("绝缘状态", HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + ")"));
         offset++;
         items.add(new ParseItem("连接器状态",
-                twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03) + "/" + twoBitDesc(
-                        (body[offset] >> 4) & 0x03)));
+                HexUtil.bytesToHex(body, offset, 1) + " (" + twoBitDesc(body[offset] & 0x03) + "/" + twoBitDesc((body[offset] >> 2) & 0x03)
+                        + "/" + twoBitDesc((body[offset] >> 4) & 0x03) + ")"));
 
         return items;
     }

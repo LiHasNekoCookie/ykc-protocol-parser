@@ -25,10 +25,11 @@ public class TransactionCallRespParser {
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 23, 1)));
 
         String callResult = body[24] == 0 ? "成功" : "失败";
-        items.add(new ParseItem("召唤结果", callResult));
+        items.add(new ParseItem("召唤结果", HexUtil.bytesToHex(body, 24, 1) + " (" + callResult + ")"));
 
         if (body[24] != 0 && body.length > 25) {
-            items.add(new ParseItem("失败原因", TransactionCallFailReason.describe(body[25])));
+            items.add(
+                    new ParseItem("失败原因", HexUtil.bytesToHex(body, 25, 1) + " (" + TransactionCallFailReason.describe(body[25]) + ")"));
         }
 
         return items;

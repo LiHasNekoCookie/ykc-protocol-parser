@@ -23,7 +23,7 @@ public class TransactionConfirmParser {
 
         byte result = body[16];
         String desc = result == 0 ? "上传成功" : "非法账单";
-        items.add(new ParseItem("确认结果", result + " (" + desc + ")"));
+        items.add(new ParseItem("确认结果", HexUtil.bytesToHex(body, 16, 1) + " (" + desc + ")"));
 
         return items;
     }

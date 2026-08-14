@@ -23,7 +23,7 @@ public class BalanceUpdateRespParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("物理卡号", HexUtil.bytesToHex(body, 7, 8)));
 
-        items.add(new ParseItem("修改结果", body[15] + " (" + BalanceResult.describe(body[15]) + ")"));
+        items.add(new ParseItem("修改结果", HexUtil.bytesToHex(body, 15, 1) + " (" + BalanceResult.describe(body[15]) + ")"));
 
         return items;
     }

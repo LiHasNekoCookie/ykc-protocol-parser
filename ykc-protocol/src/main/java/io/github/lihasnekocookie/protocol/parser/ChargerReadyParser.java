@@ -31,14 +31,14 @@ public class ChargerReadyParser {
         offset++;
 
         String startResult = body[offset] == 0 ? "成功" : "失败";
-        items.add(new ParseItem("启动结果", startResult));
+        items.add(new ParseItem("启动结果", HexUtil.bytesToHex(body, offset, 1) + " (" + startResult + ")"));
         offset++;
 
         int failReason = BcdUtil.binToInt16(body, offset);
         if (failReason != 0) {
-            items.add(new ParseItem("失败原因", "0x" + Integer.toHexString(failReason) + " (" + FaultCode.describe(failReason) + ")"));
+            items.add(new ParseItem("失败原因", HexUtil.bytesToHex(body, offset, 2) + " (" + FaultCode.describe(failReason) + ")"));
         } else {
-            items.add(new ParseItem("失败原因", "0x0000 (成功)"));
+            items.add(new ParseItem("失败原因", "0000 (成功)"));
         }
         offset += 2;
 
@@ -55,7 +55,7 @@ public class ChargerReadyParser {
                 String.format("%d.%d.%d", body[offset] & 0xFF, body[offset + 1] & 0xFF, body[offset + 2] & 0xFF)));
         offset += 3;
 
-        items.add(new ParseItem("BMS电池类型", body[offset] + " (" + BatteryType.describe(body[offset]) + ")"));
+        items.add(new ParseItem("BMS电池类型", HexUtil.bytesToHex(body, offset, 1) + " (" + BatteryType.describe(body[offset]) + ")"));
         offset++;
 
         items.add(new ParseItem("额定容量(Ah)", String.valueOf(BcdUtil.binToInt16(body, offset) * 0.1)));
@@ -80,7 +80,7 @@ public class ChargerReadyParser {
         offset += 3;
 
         String ownership = body[offset] == 0 ? "租赁" : "车自有";
-        items.add(new ParseItem("产权标识", ownership));
+        items.add(new ParseItem("产权标识", HexUtil.bytesToHex(body, offset, 1) + " (" + ownership + ")"));
         offset++;
 
         items.add(new ParseItem("VIN码", new String(body, offset, 17).trim()));
@@ -125,11 +125,11 @@ public class ChargerReadyParser {
 
         byte ready = body[offset];
         String readyDesc = ready == 0x55 ? "未做好充电准备" : (ready == 0xAA ? "完成充电准备" : "无效");
-        items.add(new ParseItem("BMS是否充电准备好", readyDesc));
+        items.add(new ParseItem("BMS是否充电准备好", HexUtil.bytesToHex(body, offset, 1) + " (" + readyDesc + ")"));
         offset++;
 
         String chargerReadyDesc = body[offset] == 0x55 ? "未做好充电准备" : (body[offset] == 0xAA ? "完成充电准备" : "无效");
-        items.add(new ParseItem("充电机是否充电准备好", chargerReadyDesc));
+        items.add(new ParseItem("充电机是否充电准备好", HexUtil.bytesToHex(body, offset, 1) + " (" + chargerReadyDesc + ")"));
 
         return items;
     }

@@ -22,7 +22,7 @@ public class RebootRespParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
 
         String result = body[7] == 0 ? "失败" : "成功";
-        items.add(new ParseItem("设置结果", result));
+        items.add(new ParseItem("设置结果", HexUtil.bytesToHex(body, 7, 1) + " (" + result + ")"));
 
         return items;
     }

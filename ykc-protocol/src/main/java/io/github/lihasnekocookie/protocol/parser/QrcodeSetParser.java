@@ -23,7 +23,7 @@ public class QrcodeSetParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
-        items.add(new ParseItem("码制", body[8] + " (" + QrcodeType.describe(body[8]) + ")"));
+        items.add(new ParseItem("码制", HexUtil.bytesToHex(body, 8, 1) + " (" + QrcodeType.describe(body[8]) + ")"));
 
         int length = body[9] & 0xFF;
         items.add(new ParseItem("二维码长度", String.valueOf(length)));

@@ -46,29 +46,29 @@ public class ConfirmStartParser {
         // 6. 最大功率 BIN 2字节 (kW)
         int maxPower = BcdUtil.binToInt16(body, offset);
         String powerStr = maxPower == 0 ? "不限制" : maxPower + " kW";
-        items.add(new ParseItem("最大功率(kW)", powerStr));
+        items.add(new ParseItem("最大功率(kW)", HexUtil.bytesToHex(body, offset, 2) + " (" + powerStr + ")"));
         offset += 2;
 
         // 7. SOC限制
         String socStr = body[offset] == 0 ? "不限制" : body[offset] + "%";
-        items.add(new ParseItem("SOC限制", socStr));
+        items.add(new ParseItem("SOC限制", HexUtil.bytesToHex(body, offset, 1) + " (" + socStr + ")"));
         offset++;
 
         // 8. 充电电量限制
         java.math.BigDecimal energyLimit = BcdUtil.binToDecimal4(body, offset);
         String energyStr = energyLimit.equals(java.math.BigDecimal.ZERO) ? "不限制" : energyLimit + " kWh";
-        items.add(new ParseItem("电量限制(kWh)", energyStr));
+        items.add(new ParseItem("电量限制(kWh)", HexUtil.bytesToHex(body, offset, 4) + " (" + energyStr + ")"));
         offset += 4;
 
         // 9. 鉴权成功标志
         byte authResult = body[offset];
         String authDesc = authResult == 0 ? "失败" : "成功";
-        items.add(new ParseItem("鉴权结果", authDesc));
+        items.add(new ParseItem("鉴权结果", HexUtil.bytesToHex(body, offset, 1) + " (" + authDesc + ")"));
         offset++;
 
         // 10. 失败原因
         if (authResult == 0) {
-            items.add(new ParseItem("失败原因", AuthFailReason.describe(body[offset])));
+            items.add(new ParseItem("失败原因", HexUtil.bytesToHex(body, offset, 1) + " (" + AuthFailReason.describe(body[offset]) + ")"));
         }
 
         return items;

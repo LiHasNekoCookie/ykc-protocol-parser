@@ -23,7 +23,7 @@ public class LockControlParser {
         items.add(new ParseItem("枪号", String.valueOf(body[7] & 0xFF)));
 
         String action = body[8] == 0x55 ? "升锁" : (body[8] == 0xFF ? "降锁" : "未知");
-        items.add(new ParseItem("升/降地锁", body[8] + " (" + action + ")"));
+        items.add(new ParseItem("升/降地锁", HexUtil.bytesToHex(body, 8, 1) + " (" + action + ")"));
 
         return items;
     }

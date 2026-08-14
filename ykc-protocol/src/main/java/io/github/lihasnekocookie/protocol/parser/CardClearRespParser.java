@@ -28,12 +28,12 @@ public class CardClearRespParser {
 
             byte clearMark = body[offset + 9];
             String desc = clearMark == 0 ? "清除失败" : "清除成功";
-            items.add(new ParseItem("卡[" + pairIndex + "]清除标记", desc));
+            items.add(new ParseItem("卡[" + pairIndex + "]清除标记", HexUtil.bytesToHex(body, offset + 9, 1) + " (" + desc + ")"));
 
             if (clearMark == 0 && offset + 10 <= body.length) {
                 byte failReason = body[offset + 10];
                 String reason = failReason == 0 ? "清除成功" : "卡号格式错误";
-                items.add(new ParseItem("卡[" + pairIndex + "]失败原因", reason));
+                items.add(new ParseItem("卡[" + pairIndex + "]失败原因", HexUtil.bytesToHex(body, offset + 10, 1) + " (" + reason + ")"));
             }
 
             offset += 16;

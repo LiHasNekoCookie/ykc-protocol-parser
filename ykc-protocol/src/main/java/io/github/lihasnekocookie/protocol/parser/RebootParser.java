@@ -22,7 +22,7 @@ public class RebootParser {
 
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
 
-        items.add(new ParseItem("执行控制", body[7] + " (" + ExecControl.describe(body[7]) + ")"));
+        items.add(new ParseItem("执行控制", HexUtil.bytesToHex(body, 7, 1) + " (" + ExecControl.describe(body[7]) + ")"));
 
         return items;
     }

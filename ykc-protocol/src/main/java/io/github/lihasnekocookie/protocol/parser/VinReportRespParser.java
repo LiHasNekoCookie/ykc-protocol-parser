@@ -24,7 +24,7 @@ public class VinReportRespParser {
 
         byte authResult = body[8];
         String desc = authResult == 0 ? "失败" : "成功";
-        items.add(new ParseItem("鉴权结果", desc));
+        items.add(new ParseItem("鉴权结果", HexUtil.bytesToHex(body, 8, 1) + " (" + desc + ")"));
 
         items.add(new ParseItem("交易流水号", BcdUtil.bcdToString(body, 9, 16)));
 

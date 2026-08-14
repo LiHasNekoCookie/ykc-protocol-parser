@@ -25,7 +25,7 @@ public class LoginAuthRespParser {
         // 2. 登陆结果 BIN 1字节
         byte result = body[7];
         String resultDesc = result == 0 ? "登录成功" : "登录失败";
-        items.add(new ParseItem("登陆结果", result + " (" + resultDesc + ")"));
+        items.add(new ParseItem("登陆结果", HexUtil.bytesToHex(body, 7, 1) + " (" + resultDesc + ")"));
 
         return items;
     }

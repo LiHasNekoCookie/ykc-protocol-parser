@@ -22,7 +22,7 @@ public class UpgradeRespParser {
 
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
 
-        items.add(new ParseItem("升级状态", body[7] + " (" + UpgradeResult.describe(body[7]) + ")"));
+        items.add(new ParseItem("升级状态", HexUtil.bytesToHex(body, 7, 1) + " (" + UpgradeResult.describe(body[7]) + ")"));
 
         return items;
     }

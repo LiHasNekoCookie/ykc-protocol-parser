@@ -24,7 +24,7 @@ public class ChargerReadyRespParser {
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 23, 1)));
 
         String startResult = body[24] == 0 ? "成功" : "失败";
-        items.add(new ParseItem("启动结果", startResult));
+        items.add(new ParseItem("启动结果", HexUtil.bytesToHex(body, 24, 1) + " (" + startResult + ")"));
 
         return items;
     }

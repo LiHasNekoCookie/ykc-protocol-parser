@@ -23,7 +23,7 @@ public class ParamSetParser {
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
         String plugCharge = body[8] == 0 ? "支持即插即充" : "不支持即插即充";
-        items.add(new ParseItem("即插即充开关", plugCharge));
+        items.add(new ParseItem("即插即充开关", HexUtil.bytesToHex(body, 8, 1) + " (" + plugCharge + ")"));
 
         items.add(new ParseItem("鉴权超时时间(s)", String.valueOf(body[9] & 0xFF)));
         items.add(new ParseItem("离线充电时间(s)", body[10] == 0 ? "不限制" : String.valueOf(body[10] & 0xFF)));

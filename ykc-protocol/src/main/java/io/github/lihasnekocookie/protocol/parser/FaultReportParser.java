@@ -25,10 +25,10 @@ public class FaultReportParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
-        items.add(new ParseItem("故障类型", body[8] + " (" + FaultType.describe(body[8]) + ")"));
+        items.add(new ParseItem("故障类型", HexUtil.bytesToHex(body, 8, 1) + " (" + FaultType.describe(body[8]) + ")"));
 
         int faultCode = BcdUtil.binToInt16(body, 9);
-        items.add(new ParseItem("故障编码", "0x" + Integer.toHexString(faultCode) + " (" + FaultCode.describe(faultCode) + ")"));
+        items.add(new ParseItem("故障编码", HexUtil.bytesToHex(body, 9, 2) + " (" + FaultCode.describe(faultCode) + ")"));
 
         items.add(new ParseItem("故障发生时间", Cp56Time2aUtil.format(body, 11)));
 

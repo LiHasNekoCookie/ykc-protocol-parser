@@ -23,7 +23,7 @@ public class LockReturnParser {
         items.add(new ParseItem("枪号", String.valueOf(body[7] & 0xFF)));
 
         String authResult = body[8] == 1 ? "鉴权成功" : "鉴权失败";
-        items.add(new ParseItem("地锁控制返回标志", authResult));
+        items.add(new ParseItem("地锁控制返回标志", HexUtil.bytesToHex(body, 8, 1) + " (" + authResult + ")"));
 
         return items;
     }

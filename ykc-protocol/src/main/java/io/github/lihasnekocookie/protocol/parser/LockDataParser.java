@@ -25,13 +25,13 @@ public class LockDataParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", String.valueOf(body[7] & 0xFF)));
 
-        items.add(new ParseItem("车位锁状态", body[8] + " (" + LockStatus.describe(body[8]) + ")"));
+        items.add(new ParseItem("车位锁状态", HexUtil.bytesToHex(body, 8, 1) + " (" + LockStatus.describe(body[8]) + ")"));
 
-        items.add(new ParseItem("车位状态", body[9] + " (" + CarStatus.describe(body[9]) + ")"));
+        items.add(new ParseItem("车位状态", HexUtil.bytesToHex(body, 9, 1) + " (" + CarStatus.describe(body[9]) + ")"));
 
         items.add(new ParseItem("地锁电量(%)", String.valueOf(body[10] & 0xFF)));
 
-        items.add(new ParseItem("报警状态", body[11] + " (" + AlarmStatus.describe(body[11]) + ")"));
+        items.add(new ParseItem("报警状态", HexUtil.bytesToHex(body, 11, 1) + " (" + AlarmStatus.describe(body[11]) + ")"));
 
         return items;
     }

@@ -67,7 +67,7 @@ public class RemoteStartParser {
         // 9. 充电电量限制 BIN 4字节 (精确到小数点后四位)
         java.math.BigDecimal energyLimit = BcdUtil.binToDecimal4(body, offset);
         String energyStr = energyLimit.equals(java.math.BigDecimal.ZERO) ? "不限制" : energyLimit + " kWh";
-        items.add(new ParseItem("电量限制(kWh)", energyStr));
+        items.add(new ParseItem("电量限制(kWh)", HexUtil.bytesToHex(body, offset, 4) + " (" + energyStr + ")"));
 
         return items;
     }

@@ -30,7 +30,7 @@ public class LoginAuthParser {
         offset += 7;
 
         // 2. 桩类型 BIN 1字节
-        items.add(new ParseItem("桩类型", body[offset] + " (" + StationType.describe(body[offset]) + ")"));
+        items.add(new ParseItem("桩类型", HexUtil.bytesToHex(body, offset, 1) + " (" + StationType.describe(body[offset]) + ")"));
         offset++;
 
         // 3. 充电枪数量 BIN 1字节
@@ -47,7 +47,7 @@ public class LoginAuthParser {
         offset += 8;
 
         // 6. 网络链接类型 BIN 1字节
-        items.add(new ParseItem("网络链接类型", body[offset] + " (" + NetType.describe(body[offset]) + ")"));
+        items.add(new ParseItem("网络链接类型", HexUtil.bytesToHex(body, offset, 1) + " (" + NetType.describe(body[offset]) + ")"));
         offset++;
 
         // 7. Sim卡 BCD 10字节
@@ -55,7 +55,7 @@ public class LoginAuthParser {
         offset += 10;
 
         // 8. 运营商 BIN 1字节
-        items.add(new ParseItem("运营商", body[offset] + " (" + Carrier.describe(body[offset]) + ")"));
+        items.add(new ParseItem("运营商", HexUtil.bytesToHex(body, offset, 1) + " (" + Carrier.describe(body[offset]) + ")"));
         offset++;
 
         // 9. Token BCD 7字节

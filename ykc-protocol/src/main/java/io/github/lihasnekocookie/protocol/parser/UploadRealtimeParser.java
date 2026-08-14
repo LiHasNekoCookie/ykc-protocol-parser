@@ -36,15 +36,15 @@ public class UploadRealtimeParser {
         offset++;
 
         // 4. 状态 BIN 1字节
-        items.add(new ParseItem("状态", body[offset] + " (" + ChargerState.describe(body[offset]) + ")"));
+        items.add(new ParseItem("状态", HexUtil.bytesToHex(body, offset, 1) + " (" + ChargerState.describe(body[offset]) + ")"));
         offset++;
 
         // 5. 枪是否归位 BIN 1字节
-        items.add(new ParseItem("枪是否归位", body[offset] + " (" + GunResetStatus.describe(body[offset]) + ")"));
+        items.add(new ParseItem("枪是否归位", HexUtil.bytesToHex(body, offset, 1) + " (" + GunResetStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 6. 是否插枪 BIN 1字节
-        items.add(new ParseItem("是否插枪", body[offset] + " (" + PlugStatus.describe(body[offset]) + ")"));
+        items.add(new ParseItem("是否插枪", HexUtil.bytesToHex(body, offset, 1) + " (" + PlugStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 7. 输出电压 BIN 2字节 (精确到小数点后一位)
@@ -97,7 +97,7 @@ public class UploadRealtimeParser {
 
         // 18. 硬件故障 BIN 2字节
         int faultBits = BcdUtil.binToInt16(body, offset);
-        items.add(new ParseItem("硬件故障", HardwareFault.describe(faultBits)));
+        items.add(new ParseItem("硬件故障", HexUtil.bytesToHex(body, offset, 2) + " (" + HardwareFault.describe(faultBits) + ")"));
         offset += 2;
 
         // 19. 桩体温度 BIN 1字节
@@ -106,7 +106,7 @@ public class UploadRealtimeParser {
         offset++;
 
         // 20. 烟感状态 BIN 1字节
-        items.add(new ParseItem("烟感状态", body[offset] + " (" + SmokeStatus.describe(body[offset]) + ")"));
+        items.add(new ParseItem("烟感状态", HexUtil.bytesToHex(body, offset, 1) + " (" + SmokeStatus.describe(body[offset]) + ")"));
         offset++;
 
         // 21. 电表示值 BIN 5字节

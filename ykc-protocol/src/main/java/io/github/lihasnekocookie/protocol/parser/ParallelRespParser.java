@@ -29,16 +29,17 @@ public class ParallelRespParser {
         offset++;
 
         String startResult = body[offset] == 0 ? "失败" : "成功";
-        items.add(new ParseItem("启动结果", startResult));
+        items.add(new ParseItem("启动结果", HexUtil.bytesToHex(body, offset, 1) + " (" + startResult + ")"));
         offset++;
 
         if (body[offset] != 0) {
-            items.add(new ParseItem("失败原因", RemoteStartFailReason.describe(body[offset])));
+            items.add(new ParseItem("失败原因",
+                    HexUtil.bytesToHex(body, offset, 1) + " (" + RemoteStartFailReason.describe(body[offset]) + ")"));
         }
         offset++;
 
         String masterSlave = body[offset] == 0 ? "主枪" : "辅枪";
-        items.add(new ParseItem("主辅枪标记", masterSlave));
+        items.add(new ParseItem("主辅枪标记", HexUtil.bytesToHex(body, offset, 1) + " (" + masterSlave + ")"));
         offset++;
 
         items.add(new ParseItem("并充序号", BcdUtil.bcdToString(body, offset, 6)));

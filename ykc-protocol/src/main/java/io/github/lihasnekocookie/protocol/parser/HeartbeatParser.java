@@ -24,7 +24,7 @@ public class HeartbeatParser {
 
         byte status = body[8];
         String statusDesc = status == 0 ? "正常" : "故障";
-        items.add(new ParseItem("枪状态", status + " (" + statusDesc + ")"));
+        items.add(new ParseItem("枪状态", HexUtil.bytesToHex(body, 8, 1) + " (" + statusDesc + ")"));
 
         return items;
     }

@@ -28,7 +28,7 @@ public class CardQueryRespParser {
 
             byte queryResult = body[offset + 9];
             String desc = queryResult == 0 ? "不存在" : "存在";
-            items.add(new ParseItem("卡[" + pairIndex + "]查询结果", desc));
+            items.add(new ParseItem("卡[" + pairIndex + "]查询结果", HexUtil.bytesToHex(body, offset + 9, 1) + " (" + desc + ")"));
 
             offset += 16;
             pairIndex++;

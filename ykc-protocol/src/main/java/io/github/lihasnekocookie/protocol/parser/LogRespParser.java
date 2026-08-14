@@ -23,10 +23,10 @@ public class LogRespParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
 
         String result = body[7] == 0 ? "失败" : "成功";
-        items.add(new ParseItem("召唤结果", result));
+        items.add(new ParseItem("召唤结果", HexUtil.bytesToHex(body, 7, 1) + " (" + result + ")"));
 
         if (body[7] == 0) {
-            items.add(new ParseItem("失败原因", LogReason.describe(body[8])));
+            items.add(new ParseItem("失败原因", HexUtil.bytesToHex(body, 8, 1) + " (" + LogReason.describe(body[8]) + ")"));
         }
 
         return items;

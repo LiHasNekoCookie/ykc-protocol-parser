@@ -3,6 +3,7 @@ package io.github.lihasnekocookie.protocol.parser;
 import io.github.lihasnekocookie.common.BcdUtil;
 import io.github.lihasnekocookie.common.HexUtil;
 import io.github.lihasnekocookie.common.ParseItem;
+import io.github.lihasnekocookie.protocol.enums.FaultCode;
 import io.github.lihasnekocookie.protocol.enums.FaultType;
 import io.github.lihasnekocookie.protocol.util.Cp56Time2aUtil;
 
@@ -24,10 +25,10 @@ public class FaultResetParser {
         items.add(new ParseItem("桩编码", BcdUtil.bcdToString(body, 0, 7)));
         items.add(new ParseItem("枪号", BcdUtil.bcdToString(body, 7, 1)));
 
-        items.add(new ParseItem("故障类型", body[8] + " (" + FaultType.describe(body[8]) + ")"));
+        items.add(new ParseItem("故障类型", HexUtil.bytesToHex(body, 8, 1) + " (" + FaultType.describe(body[8]) + ")"));
 
         int faultCode = BcdUtil.binToInt16(body, 9);
-        items.add(new ParseItem("故障编码", "0x" + Integer.toHexString(faultCode)));
+        items.add(new ParseItem("故障编码", HexUtil.bytesToHex(body, 9, 2) + " (" + FaultCode.describe(faultCode) + ")"));
 
         items.add(new ParseItem("故障复位时间", Cp56Time2aUtil.format(body, 11)));
 

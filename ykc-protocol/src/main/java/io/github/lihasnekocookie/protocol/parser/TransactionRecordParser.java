@@ -90,7 +90,7 @@ public class TransactionRecordParser {
         offset += 17;
 
         // 16. 交易标识 BIN 1
-        items.add(new ParseItem("交易标识", body[offset] + " (" + TradeType.describe(body[offset]) + ")"));
+        items.add(new ParseItem("交易标识", HexUtil.bytesToHex(body, offset, 1) + " (" + TradeType.describe(body[offset]) + ")"));
         offset++;
 
         // 17. 交易日期时间 CP56Time2a 7字节
@@ -100,7 +100,7 @@ public class TransactionRecordParser {
         // 18. 停止原因 BIN 1
         int stopReasonCode = body[offset] & 0xFF;
         String stopReason = ChargeStopReason.describe(stopReasonCode);
-        items.add(new ParseItem("停止原因", "0x" + Integer.toHexString(stopReasonCode) + " (" + stopReason + ")"));
+        items.add(new ParseItem("停止原因", HexUtil.bytesToHex(body, offset, 1) + " (" + stopReason + ")"));
         offset++;
 
         // 19. 物理卡号 BIN 8
