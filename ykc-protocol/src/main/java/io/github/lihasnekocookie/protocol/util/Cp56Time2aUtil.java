@@ -26,7 +26,10 @@ public class Cp56Time2aUtil {
             return null;
         }
 
+        // 毫秒字段为"分钟内的毫秒数"(0~59999)，需拆出秒与毫秒
         int ms = (bytes[offset + 1] & 0xFF) << 8 | (bytes[offset] & 0xFF);
+        int seconds = ms / 1000;
+        int millis = ms % 1000;
         int minutes = bytes[offset + 2] & 0x3F;
         int hours = bytes[offset + 3] & 0x1F;
         int dayOfMonth = (bytes[offset + 4] & 0x1F);
@@ -37,7 +40,7 @@ public class Cp56Time2aUtil {
 
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
-            String dateStr = String.format("%04d-%02d-%02d %02d:%02d:%02d.%03d", year, month, dayOfMonth, hours, minutes, 0, ms);
+            String dateStr = String.format("%04d-%02d-%02d %02d:%02d:%02d.%03d", year, month, dayOfMonth, hours, minutes, seconds, millis);
             return sdf.parse(dateStr);
         } catch (Exception e) {
             return null;
@@ -52,7 +55,10 @@ public class Cp56Time2aUtil {
             return "N/A";
         }
 
+        // 毫秒字段为"分钟内的毫秒数"(0~59999)，需拆出秒与毫秒
         int ms = (bytes[offset + 1] & 0xFF) << 8 | (bytes[offset] & 0xFF);
+        int seconds = ms / 1000;
+        int millis = ms % 1000;
         int minutes = bytes[offset + 2] & 0x3F;
         int hours = bytes[offset + 3] & 0x1F;
         int dayOfMonth = bytes[offset + 4] & 0x1F;
@@ -63,7 +69,7 @@ public class Cp56Time2aUtil {
         int dayOfWeek = (bytes[offset + 4] >> 5) & 0x07;
         String dayName = (dayOfWeek >= 1 && dayOfWeek <= 7) ? days[dayOfWeek - 1] : "";
 
-        return String.format("%04d-%02d-%02d(%s) %02d:%02d:%02d.%03d", year, month, dayOfMonth, dayName, hours, minutes, 0, ms);
+        return String.format("%04d-%02d-%02d(%s) %02d:%02d:%02d.%03d", year, month, dayOfMonth, dayName, hours, minutes, seconds, millis);
     }
 
     /**
